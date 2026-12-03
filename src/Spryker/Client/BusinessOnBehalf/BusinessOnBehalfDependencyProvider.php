@@ -55,6 +55,8 @@ class BusinessOnBehalfDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\BusinessOnBehalfExtension\Dependency\Plugin\CompanyUserChangeAllowedCheckPluginInterface>
      */
     protected function getCompanyUserChangeAllowedCheckPlugins(): array
