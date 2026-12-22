@@ -7,6 +7,8 @@
 
 namespace Spryker\Zed\BusinessOnBehalf\Persistence;
 
+use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 
 interface BusinessOnBehalfRepositoryInterface
@@ -21,4 +23,6 @@ interface BusinessOnBehalfRepositoryInterface
     public function findActiveCompanyUserIdsByCustomerId(int $idCustomer): array;
 
     public function findDefaultCompanyUserByCustomerId(int $idCustomer): ?CompanyUserTransfer;
+
+    public function getActiveCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer;
 }

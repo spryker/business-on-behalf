@@ -1,0 +1,6 @@
+{
+    "include": {
+        "spryker/company-business-unit": "Provides the company business unit relation of spy_company_user that the repository joins.",
+        "spryker/transfer": "Provides transfer objects definition with strict types."
+    }
+}

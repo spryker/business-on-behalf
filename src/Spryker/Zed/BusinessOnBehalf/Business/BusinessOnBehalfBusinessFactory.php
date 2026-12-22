@@ -16,7 +16,7 @@ use Spryker\Zed\BusinessOnBehalf\Business\Model\Customer\CustomerExpanderInterfa
 use Spryker\Zed\BusinessOnBehalf\Business\Model\Customer\CustomerHydrator;
 use Spryker\Zed\BusinessOnBehalf\Business\Model\Customer\CustomerHydratorInterface;
 use Spryker\Zed\BusinessOnBehalf\BusinessOnBehalfDependencyProvider;
-use Spryker\Zed\BusinessOnBehalf\Dependency\Facade\BusinessOnBehalfToCompanyUserFacadeInterface;
+use Spryker\Zed\CompanyUser\Business\CompanyUserFacadeInterface;
 use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
 
 /**
@@ -54,7 +54,7 @@ class BusinessOnBehalfBusinessFactory extends AbstractBusinessFactory
         );
     }
 
-    public function getCompanyUserFacade(): BusinessOnBehalfToCompanyUserFacadeInterface
+    public function getCompanyUserFacade(): CompanyUserFacadeInterface
     {
         return $this->getProvidedDependency(BusinessOnBehalfDependencyProvider::FACADE_COMPANY_USER);
     }

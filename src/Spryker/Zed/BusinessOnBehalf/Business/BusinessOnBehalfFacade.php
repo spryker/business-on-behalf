@@ -8,6 +8,7 @@
 namespace Spryker\Zed\BusinessOnBehalf\Business;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -38,6 +39,8 @@ class BusinessOnBehalfFacade extends AbstractFacade implements BusinessOnBehalfF
      * {@inheritDoc}
      *
      * @api
+     *
+     * @deprecated Use {@link \Spryker\Zed\BusinessOnBehalf\Business\BusinessOnBehalfFacade::getCompanyUserCollection()} instead.
      *
      * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
      *
@@ -96,5 +99,21 @@ class BusinessOnBehalfFacade extends AbstractFacade implements BusinessOnBehalfF
         return $this->getFactory()
             ->createCustomerHydrator()
             ->hydrateCustomerWithCompanyUser($customerTransfer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
+     */
+    public function getCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
+    {
+        return $this->getFactory()
+            ->createCompanyUserReader()
+            ->getCompanyUserCollection($companyUserCriteriaTransfer);
     }
 }

@@ -8,6 +8,7 @@
 namespace Spryker\Client\BusinessOnBehalf\Zed;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -19,4 +20,6 @@ interface BusinessOnBehalfStubInterface
     public function setDefaultCompanyUser(CompanyUserTransfer $companyUserTransfer): CompanyUserResponseTransfer;
 
     public function unsetDefaultCompanyUser(CustomerTransfer $customerTransfer): CustomerTransfer;
+
+    public function getCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer;
 }

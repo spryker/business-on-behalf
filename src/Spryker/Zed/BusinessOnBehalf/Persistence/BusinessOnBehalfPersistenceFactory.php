@@ -9,6 +9,7 @@ namespace Spryker\Zed\BusinessOnBehalf\Persistence;
 
 use Orm\Zed\CompanyUser\Persistence\SpyCompanyUserQuery;
 use Spryker\Zed\BusinessOnBehalf\BusinessOnBehalfDependencyProvider;
+use Spryker\Zed\BusinessOnBehalf\Persistence\Propel\Mapper\CompanyUserMapper;
 use Spryker\Zed\Kernel\Persistence\AbstractPersistenceFactory;
 
 /**
@@ -21,5 +22,10 @@ class BusinessOnBehalfPersistenceFactory extends AbstractPersistenceFactory
     public function getCompanyUserQuery(): SpyCompanyUserQuery
     {
         return $this->getProvidedDependency(BusinessOnBehalfDependencyProvider::PROPEL_QUERY_COMPANY_USER);
+    }
+
+    public function createCompanyUserMapper(): CompanyUserMapper
+    {
+        return new CompanyUserMapper();
     }
 }

@@ -7,9 +7,11 @@
 
 namespace Spryker\Zed\BusinessOnBehalf\Business\Model\Customer;
 
+use Generated\Shared\Transfer\CompanyUserCriteriaFilterTransfer;
+use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
-use Spryker\Zed\BusinessOnBehalf\Dependency\Facade\BusinessOnBehalfToCompanyUserFacadeInterface;
 use Spryker\Zed\BusinessOnBehalf\Persistence\BusinessOnBehalfRepositoryInterface;
+use Spryker\Zed\CompanyUser\Business\CompanyUserFacadeInterface;
 
 class CustomerHydrator implements CustomerHydratorInterface
 {
@@ -19,13 +21,13 @@ class CustomerHydrator implements CustomerHydratorInterface
     protected $businessOnBehalfRepository;
 
     /**
-     * @var \Spryker\Zed\BusinessOnBehalf\Dependency\Facade\BusinessOnBehalfToCompanyUserFacadeInterface
+     * @var \Spryker\Zed\CompanyUser\Business\CompanyUserFacadeInterface
      */
     protected $companyUserFacade;
 
     public function __construct(
         BusinessOnBehalfRepositoryInterface $businessOnBehalfRepository,
-        BusinessOnBehalfToCompanyUserFacadeInterface $companyUserFacade
+        CompanyUserFacadeInterface $companyUserFacade
     ) {
         $this->businessOnBehalfRepository = $businessOnBehalfRepository;
         $this->companyUserFacade = $companyUserFacade;
@@ -40,11 +42,26 @@ class CustomerHydrator implements CustomerHydratorInterface
         $customerTransfer->requireIdCustomer();
         $defaultCompanyUser = $this->businessOnBehalfRepository->findDefaultCompanyUserByCustomerId($customerTransfer->getIdCustomer());
         if ($defaultCompanyUser) {
-            $defaultCompanyUser = $this->companyUserFacade->getCompanyUserById($defaultCompanyUser->getIdCompanyUser());
+            $defaultCompanyUser = $this->findCompanyUserById($defaultCompanyUser->getIdCompanyUserOrFail());
         }
 
         $customerTransfer->setCompanyUserTransfer($defaultCompanyUser);
 
         return $customerTransfer;
+    }
+
+    protected function findCompanyUserById(int $idCompanyUser): ?CompanyUserTransfer
+    {
+        $companyUserCollectionTransfer = $this->companyUserFacade->getCompanyUserCollection(
+            (new CompanyUserCriteriaFilterTransfer())
+                ->setCompanyUserIds([$idCompanyUser])
+                ->setIncludeAnonymizedCustomers(true),
+        );
+
+        foreach ($companyUserCollectionTransfer->getCompanyUsers() as $companyUserTransfer) {
+            return $companyUserTransfer;
+        }
+
+        return null;
     }
 }

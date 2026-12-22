@@ -8,6 +8,7 @@
 namespace Spryker\Client\BusinessOnBehalf\Zed;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -55,5 +56,16 @@ class BusinessOnBehalfStub implements BusinessOnBehalfStubInterface
         );
 
         return $customerTransfer;
+    }
+
+    public function getCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
+    {
+        /** @var \Generated\Shared\Transfer\CompanyUserCollectionTransfer $companyUserCollectionTransfer */
+        $companyUserCollectionTransfer = $this->zedRequestClient->call(
+            '/business-on-behalf/gateway/get-company-user-collection',
+            $companyUserCriteriaTransfer,
+        );
+
+        return $companyUserCollectionTransfer;
     }
 }

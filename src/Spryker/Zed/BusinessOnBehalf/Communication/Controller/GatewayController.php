@@ -8,6 +8,7 @@
 namespace Spryker\Zed\BusinessOnBehalf\Communication\Controller;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -19,6 +20,9 @@ use Spryker\Zed\Kernel\Communication\Controller\AbstractGatewayController;
  */
 class GatewayController extends AbstractGatewayController
 {
+    /**
+     * @deprecated Use {@link \Spryker\Zed\BusinessOnBehalf\Communication\Controller\GatewayController::getCompanyUserCollectionAction()} instead.
+     */
     public function findActiveCompanyUsersByCustomerIdAction(CustomerTransfer $customerTransfer): CompanyUserCollectionTransfer
     {
         return $this->getFacade()->findActiveCompanyUsersByCustomerId($customerTransfer);
@@ -32,5 +36,10 @@ class GatewayController extends AbstractGatewayController
     public function unsetDefaultCompanyUserAction(CustomerTransfer $customerTransfer): CustomerTransfer
     {
         return $this->getFacade()->unsetDefaultCompanyUserByCustomer($customerTransfer);
+    }
+
+    public function getCompanyUserCollectionAction(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
+    {
+        return $this->getFacade()->getCompanyUserCollection($companyUserCriteriaTransfer);
     }
 }

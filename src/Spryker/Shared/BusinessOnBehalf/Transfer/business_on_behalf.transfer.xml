@@ -13,6 +13,8 @@
         <property name="isDefault" type="bool"/>
         <property name="idCompanyUser" type="int"/>
         <property name="customer" type="Customer"/>
+        <property name="fkCompany" type="int"/>
+        <property name="fkCustomer" type="int"/>
     </transfer>
 
     <transfer name="CompanyUserResponse">
@@ -23,9 +25,30 @@
         <property name="companyUsers" type="CompanyUser[]" singular="companyUser"/>
     </transfer>
 
+    <transfer name="CompanyUserCriteria">
+        <property name="companyUserConditions" type="CompanyUserConditions"/>
+        <property name="limit" type="int"/>
+    </transfer>
+
+    <transfer name="CompanyUserConditions" strict="true">
+        <property name="customerIds" type="int[]" singular="idCustomer"/>
+        <property name="companyUserIds" type="int[]" singular="idCompanyUser"/>
+        <property name="searchTerm" type="string"/>
+    </transfer>
+
+    <transfer name="CompanyUserCriteriaFilter">
+        <property name="companyUserIds" type="array" singular="companyUserIds"/>
+        <property name="includeAnonymizedCustomers" type="bool" strict="true"/>
+    </transfer>
+
     <transfer name="CompanyBusinessUnit">
+        <property name="idCompanyBusinessUnit" type="int"/>
+        <property name="name" type="string"/>
     </transfer>
 
     <transfer name="Company">
+        <property name="idCompany" type="int"/>
+        <property name="name" type="string"/>
+        <property name="isActive" type="bool"/>
     </transfer>
 </transfers>

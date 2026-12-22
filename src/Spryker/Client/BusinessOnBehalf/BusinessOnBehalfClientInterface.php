@@ -8,6 +8,7 @@
 namespace Spryker\Client\BusinessOnBehalf;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -21,6 +22,8 @@ interface BusinessOnBehalfClientInterface
      * - Hydrates company transfer to company user transfer.
      *
      * @api
+     *
+     * @deprecated Use {@link \Spryker\Client\BusinessOnBehalf\BusinessOnBehalfClientInterface::getCompanyUserCollection()} instead.
      *
      * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
      *
@@ -67,4 +70,33 @@ interface BusinessOnBehalfClientInterface
      * @return bool
      */
     public function isCompanyUserChangeAllowed(CustomerTransfer $customerTransfer): bool;
+
+    /**
+     * Specification:
+     * - Retrieves active company users filtered by criteria.
+     * - Makes Zed request.
+     * - Returns only active company users of active and approved companies.
+     * - Uses `CompanyUserCriteriaTransfer.companyUserConditions.customerIds` to filter by customer IDs.
+     * - Returns an empty collection when `CompanyUserCriteriaTransfer.companyUserConditions.customerIds` is empty.
+     * - Uses `CompanyUserCriteriaTransfer.companyUserConditions.companyUserIds` to filter by company user IDs when it is not empty.
+     * - Uses `CompanyUserCriteriaTransfer.companyUserConditions.searchTerm` to filter by company name or company business unit name when it is not blank.
+     * - Matches the search term as a case-insensitive substring and treats `%` and `_` in it as literal characters.
+     * - Includes company users of anonymized customers.
+     * - Uses `CompanyUserCriteriaTransfer.limit` to return at most this number of company users when it is greater than `0`.
+     * - Returns all matching company users when `CompanyUserCriteriaTransfer.limit` is not set or lower than `1`.
+     * - Does not apply a maximum to `CompanyUserCriteriaTransfer.limit`. The caller must set a limit.
+     * - Sorts company users by ID.
+     * - Populates `CompanyUserTransfer.company` with `idCompany`, `name` and `isActive`.
+     * - Populates `CompanyUserTransfer.companyBusinessUnit` with `idCompanyBusinessUnit` and `name` when the company user has a business unit.
+     * - Populates `CompanyUserTransfer.customer` with `idCustomer`.
+     * - Does not execute `CompanyUserHydrationPluginInterface` plugins.
+     * - Returns an empty collection when no company user matches the criteria.
+     *
+     * @api
+     *
+     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
+     */
+    public function getCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer;
 }

@@ -8,7 +8,6 @@
 namespace Spryker\Zed\BusinessOnBehalf;
 
 use Orm\Zed\CompanyUser\Persistence\SpyCompanyUserQuery;
-use Spryker\Zed\BusinessOnBehalf\Dependency\Facade\BusinessOnBehalfToCompanyUserFacadeBridge;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Container;
 
@@ -63,7 +62,7 @@ class BusinessOnBehalfDependencyProvider extends AbstractBundleDependencyProvide
     protected function addCompanyUserFacade(Container $container): Container
     {
         $container->set(static::FACADE_COMPANY_USER, function (Container $container) {
-            return new BusinessOnBehalfToCompanyUserFacadeBridge($container->getLocator()->companyUser()->facade());
+            return $container->getLocator()->companyUser()->facade();
         });
 
         return $container;

@@ -8,6 +8,7 @@
 namespace Spryker\Client\BusinessOnBehalf;
 
 use Generated\Shared\Transfer\CompanyUserCollectionTransfer;
+use Generated\Shared\Transfer\CompanyUserCriteriaTransfer;
 use Generated\Shared\Transfer\CompanyUserResponseTransfer;
 use Generated\Shared\Transfer\CompanyUserTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
@@ -22,6 +23,8 @@ class BusinessOnBehalfClient extends AbstractClient implements BusinessOnBehalfC
      * {@inheritDoc}
      *
      * @api
+     *
+     * @deprecated Use {@link \Spryker\Client\BusinessOnBehalf\BusinessOnBehalfClient::getCompanyUserCollection()} instead.
      *
      * @param \Generated\Shared\Transfer\CustomerTransfer $customerTransfer
      *
@@ -74,5 +77,21 @@ class BusinessOnBehalfClient extends AbstractClient implements BusinessOnBehalfC
         return $this->getFactory()
             ->createCustomerChecker()
             ->isCompanyUserChangeAllowed($customerTransfer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @param \Generated\Shared\Transfer\CompanyUserCriteriaTransfer $companyUserCriteriaTransfer
+     *
+     * @return \Generated\Shared\Transfer\CompanyUserCollectionTransfer
+     */
+    public function getCompanyUserCollection(CompanyUserCriteriaTransfer $companyUserCriteriaTransfer): CompanyUserCollectionTransfer
+    {
+        return $this->getFactory()
+            ->createZedBusinessOnBehalfStub()
+            ->getCompanyUserCollection($companyUserCriteriaTransfer);
     }
 }
